@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Eligibility Predictor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-university"></i> Loan Eligibility Predictor</h1>
+        <p class="subtitle">Fill in your details to check your loan eligibility instantly.</p>
+        
+        <form id="loanForm" action="/predict" method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><i class="fas fa-venus-mars"></i> Gender</label>
+                    <select name="Gender" required>
+                        <option value="">Select</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-ring"></i> Married</label>
+                    <select name="Married" required>
+                        <option value="">Select</option>
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Dependents</label>
+                    <select name="Dependents" required>
+                        <option value="">Select</option>
+                        <option>0</option>
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3+</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-graduation-cap"></i> Education</label>
+                    <select name="Education" required>
+                        <option value="">Select</option>
+                        <option>Graduate</option>
+                        <option>Not Graduate</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-briefcase"></i> Self Employed</label>
+                    <select name="Self_Employed" required>
+                        <option value="">Select</option>
+                        <option>No</option>
+                        <option>Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-dollar-sign"></i> Applicant Income</label>
+                    <input type="number" name="ApplicantIncome" placeholder="e.g., 5000" required min="0">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-dollar-sign"></i> Coapplicant Income</label>
+                    <input type="number" name="CoapplicantIncome" placeholder="e.g., 2000" required min="0">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Loan Amount</label>
+                    <input type="number" name="LoanAmount" placeholder="e.g., 150" required min="0">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Loan Term (months)</label>
+                    <input type="number" name="Loan_Amount_Term" placeholder="e.g., 360" required min="1">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> Credit History</label>
+                    <select name="Credit_History" required>
+                        <option value="">Select</option>
+                        <option value="1.0">Good (1)</option>
+                        <option value="0.0">Bad (0)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Property Area</label>
+                    <select name="Property_Area" required>
+                        <option value="">Select</option>
+                        <option>Urban</option>
+                        <option>Semiurban</option>
+                        <option>Rural</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-search"></i> Predict Eligibility
+                </button>
+            </div>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing your eligibility...</p>
+        </div>
+
+        {% if result %}
+            <div class="result {% if 'Eligible' in result %}eligible{% else %}not-eligible{% endif %}">
+                <h2>{{ result }}</h2>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const form = document.getElementById('loanForm');
+        const loading = document.getElementById('loading');
+
+        form.addEventListener('submit', function(e) {
+            loading.classList.add('show');
+        });
+    </script>
+</body>
+</html>
